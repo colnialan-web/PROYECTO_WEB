@@ -1,0 +1,26 @@
+{
+  "name": "espacio-altura-reservas-lapaz-elalto",
+  "version": "1.0.0",
+  "description": "Plataforma Web de Reserva de Salones de Eventos para La Paz y El Alto, Bolivia - Proyecto Académico INF-113 (UMSA)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "seed": "node database/seeds/seed.js --reset",
+    "test": "node tests/qa_verification.mjs"
+  },
+  "keywords": [
+    "salones-de-eventos",
+    "la-paz",
+    "el-alto",
+    "bolivia",
+    "reservas",
+    "inf-113",
+    "umsa"
+  ],
+  "author": "Alan — Informática UMSA (INF-113)",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

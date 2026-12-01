@@ -1,0 +1,9 @@
+node_modules/
+MATERIAL/
+.env
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+.DS_Store
+*.log

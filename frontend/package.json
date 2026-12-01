@@ -1,0 +1,10 @@
+{
+  "name": "espacio-altura-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Frontend modular ES6+ con Bootstrap 5.3.8, CSS Grid, Flexbox, Leaflet y GSAP para ALTUS EVENTOS (La Paz & El Alto)",
+  "private": true,
+  "scripts": {
+    "info": "echo 'Servido directamente por Express en http://localhost:3000'"
+  }
+}

@@ -1,0 +1,682 @@
+/* ==========================================================================
+   ALTUS EVENTOS — SISTEMA DE COMPONENTES (TARJETAS, CALENDARIO, MAPA, MODALES)
+   ========================================================================== */
+
+/* Botones personalizados con microinteracciones */
+.btn-altus-primary {
+  background: linear-gradient(135deg, var(--color-slate-900) 0%, #1e293b 100%);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 0.68rem 1.35rem;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-altus-primary:hover,
+.btn-altus-primary:focus-visible {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-altus-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #b4881b 100%);
+  color: var(--color-obsidian);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  padding: 0.72rem 1.45rem;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-altus-gold:hover,
+.btn-altus-gold:focus-visible {
+  background: linear-gradient(135deg, #e5c158 0%, #c89d28 100%);
+  color: var(--color-obsidian);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp-direct {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 0.68rem 1.25rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-whatsapp-direct:hover {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.45);
+}
+
+/* Tarjeta de Salón (Venue Card) en Cristal Esmerilado Nocturno */
+.venue-card {
+  background: linear-gradient(165deg, rgba(20, 35, 64, 0.76) 0%, rgba(11, 19, 36, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #f8fafc;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.venue-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  border-color: rgba(253, 230, 138, 0.55);
+}
+
+.venue-card .text-dark {
+  color: #ffffff !important;
+}
+
+.venue-card .text-muted {
+  color: rgba(226, 232, 240, 0.72) !important;
+}
+
+.venue-card .border-top {
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.venue-card-media {
+  position: relative;
+  height: 225px;
+  overflow: hidden;
+  background-color: #090f1d;
+}
+
+.venue-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.venue-card:hover .venue-card-media img {
+  transform: scale(1.06);
+}
+
+.venue-city-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(10px);
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.venue-city-chip.city-elalto {
+  background: rgba(13, 148, 136, 0.9);
+}
+
+.venue-avail-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 0.26rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.venue-avail-badge.status-disponible {
+  background: rgba(16, 185, 129, 0.92);
+  color: #ffffff;
+}
+
+.venue-avail-badge.status-reservado {
+  background: rgba(244, 63, 94, 0.92);
+  color: #ffffff;
+}
+
+.venue-avail-badge.status-pendiente {
+  background: rgba(245, 158, 11, 0.94);
+  color: #0f172a;
+}
+
+.venue-avail-badge.status-bloqueado {
+  background: rgba(71, 85, 105, 0.92);
+  color: #ffffff;
+}
+
+.venue-price-tag {
+  font-family: var(--font-numeric);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+/* Categorías de eventos (Pills interactivos en Cristal) */
+.category-card-pill {
+  background: rgba(18, 31, 56, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.category-card-pill:hover,
+.category-card-pill.active {
+  border-color: #fde68a;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  background: rgba(28, 46, 80, 0.82);
+}
+
+.category-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fde68a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.category-card-pill:hover .category-icon-circle,
+.category-card-pill.active .category-icon-circle {
+  background: #fde68a;
+  color: #090d16;
+}
+
+/* ==========================================================================
+   SISTEMA DE DISPONIBILIDAD Y CALENDARIO INTERACTIVO
+   ========================================================================== */
+.calendar-widget-card {
+  background: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.calendar-weekdays-grid,
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-weekday-label {
+  text-align: center;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-slate-500);
+  padding: 0.35rem 0;
+}
+
+.calendar-day-cell {
+  min-height: 54px;
+  border-radius: 11px;
+  padding: 0.35rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-numeric);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1.5px solid transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  position: relative;
+  user-select: none;
+}
+
+.calendar-day-cell.empty-cell {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.calendar-day-cell.day-past {
+  background: #f8fafc;
+  color: #cbd5e1;
+  border-color: #f1f5f9;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.calendar-day-cell.day-disponible {
+  background-color: var(--cal-available-bg);
+  border-color: var(--cal-available-border);
+  color: var(--cal-available-text);
+  cursor: pointer;
+}
+
+.calendar-day-cell.day-disponible:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.calendar-day-cell.day-reservado {
+  background-color: var(--cal-reserved-bg);
+  border-color: var(--cal-reserved-border);
+  color: var(--cal-reserved-text);
+  cursor: not-allowed;
+  opacity: 0.92;
+}
+
+.calendar-day-cell.day-pendiente {
+  background-color: var(--cal-pending-bg);
+  border-color: var(--cal-pending-border);
+  color: var(--cal-pending-text);
+  cursor: not-allowed;
+}
+
+.calendar-day-cell.day-bloqueado {
+  background-color: var(--cal-blocked-bg);
+  border-color: var(--cal-blocked-border);
+  color: var(--cal-blocked-text);
+  cursor: not-allowed;
+}
+
+.calendar-day-cell.day-selected {
+  background-color: var(--cal-selected-bg) !important;
+  border-color: var(--cal-selected-border) !important;
+  color: var(--cal-selected-text) !important;
+  transform: scale(1.06);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.calendar-day-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 3px;
+}
+
+.calendar-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-slate-700);
+}
+
+.calendar-legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid transparent;
+}
+
+/* ==========================================================================
+   MAPAS INTERACTIVOS HÍBRIDOS (ESTILO GOOGLE MAPS SATÉLITE + CALLES)
+   ========================================================================== */
+.leaflet-map-container {
+  width: 100%;
+  height: 440px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid rgba(15, 23, 42, 0.14);
+  box-shadow: var(--shadow-md);
+  z-index: 1;
+  position: relative;
+  transition: height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.leaflet-map-container.gmaps-expanded-view {
+  height: 76vh !important;
+  min-height: 540px;
+  box-shadow: 0 24px 48px rgba(9, 13, 22, 0.28);
+}
+
+/* Marcadores personalizados de precio y calificación tipo Google Maps */
+.altus-map-price-pin {
+  background: rgba(15, 23, 42, 0.94);
+  color: var(--color-white);
+  font-family: var(--font-numeric);
+  font-weight: 700;
+  font-size: 0.76rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 2px solid #fbbf24;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.22);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.altus-map-price-pin.pin-city-elalto {
+  border-color: #38bdf8;
+}
+
+.altus-map-price-pin .pin-city-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fbbf24;
+  flex-shrink: 0;
+}
+
+.altus-map-price-pin.pin-city-elalto .pin-city-dot {
+  background: #38bdf8;
+}
+
+.altus-map-price-pin .pin-rating-pill {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fde68a;
+  font-size: 0.68rem;
+  padding: 1px 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.altus-map-price-pin .pin-pointer-arrow {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid #fbbf24;
+}
+
+.altus-map-price-pin.pin-city-elalto .pin-pointer-arrow {
+  border-top-color: #38bdf8;
+}
+
+.altus-map-price-pin:hover,
+.altus-map-price-pin.pin-active {
+  transform: scale(1.14) translateY(-3px);
+  background: #f59e0b;
+  color: var(--color-obsidian);
+  border-color: #ffffff;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.55);
+  z-index: 999 !important;
+}
+
+.altus-map-price-pin:hover .pin-rating-pill,
+.altus-map-price-pin.pin-active .pin-rating-pill {
+  background: rgba(15, 23, 42, 0.85);
+  color: #fde68a;
+}
+
+/* Marcadores de Estaciones de Mi Teleférico */
+.teleferico-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--tf-color, #0284c7);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  transition: transform 0.18s ease;
+}
+
+.teleferico-badge:hover {
+  transform: scale(1.22);
+}
+
+/* Controles flotantes HUD estilo Google Maps */
+.gmaps-hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 800;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+}
+
+.gmaps-hud-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.gmaps-sector-pills,
+.gmaps-action-pills,
+.gmaps-layer-switcher {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  padding: 5px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(9, 13, 22, 0.22);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.gmaps-sector-btn,
+.gmaps-tool-btn,
+.gmaps-layer-btn {
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.gmaps-sector-btn:hover,
+.gmaps-tool-btn:hover,
+.gmaps-layer-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.gmaps-sector-btn.active,
+.gmaps-layer-btn.active {
+  background: #0f172a;
+  color: #fde68a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+.gmaps-tool-btn.active {
+  background: #eff6ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.gmaps-layer-switcher {
+  align-self: flex-start;
+  margin-bottom: 18px;
+}
+
+/* InfoWindow emergente tipo tarjeta Google Maps */
+.gmaps-custom-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(9, 13, 22, 0.32);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.gmaps-custom-popup .leaflet-popup-content {
+  margin: 0 !important;
+  width: 280px !important;
+}
+
+.gmaps-venue-infowindow {
+  font-family: var(--font-body);
+  background: #ffffff;
+}
+
+.gmaps-infowindow-media {
+  position: relative;
+  height: 132px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.gmaps-infowindow-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gmaps-infowindow-city-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+.gmaps-infowindow-city-badge.badge-elalto {
+  border: 1px solid #38bdf8;
+}
+
+.gmaps-infowindow-city-badge.badge-lapaz {
+  border: 1px solid #fbbf24;
+}
+
+.gmaps-infowindow-rating {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-family: var(--font-numeric);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+}
+
+.gmaps-infowindow-body {
+  padding: 12px 14px 14px;
+}
+
+.gmaps-infowindow-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: #0f172a;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.gmaps-infowindow-address {
+  font-size: 0.76rem;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.gmaps-infowindow-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+@media (max-width: 767.98px) {
+  .gmaps-sector-btn {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
+  .gmaps-layer-btn span {
+    display: none;
+  }
+}
+
+/* Lightbox de Galería de Imágenes */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 13, 22, 0.94);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.lightbox-main-img {
+  max-width: 90vw;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Tarjetas de métricas del Dashboard de Propietario */
+.stat-metric-card {
+  background: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition-smooth);
+}
+
+.stat-metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}

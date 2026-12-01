@@ -1,0 +1,809 @@
+/* ==========================================================================
+   ALTUS EVENTOS / CHOLETS PRECIOSOS — ESTÉTICA NEO-ANDINA GLASSMORPHISM 2026
+   Fidelidad 95% a la referencia visual: Illimani nocturno, cristal esmerilado y Cholet 3D
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: #e2e8f0;
+  background-color: #070d19;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(30, 58, 138, 0.25), transparent 45%),
+    radial-gradient(circle at 85% 60%, rgba(217, 119, 6, 0.14), transparent 45%),
+    linear-gradient(180deg, #070d19 0%, #0b1324 50%, #070c16 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.heading-font {
+  font-family: var(--font-heading);
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Mantener legibilidad en contenedores internos blancos de formularios/tablas */
+.bg-white h1,
+.bg-white h2,
+.bg-white h3,
+.bg-white h4,
+.bg-white h5,
+.bg-white h6,
+.bg-light h1,
+.bg-light h2,
+.bg-light h3,
+.bg-light h4,
+.bg-light h5,
+.bg-light h6,
+.modal-content h1,
+.modal-content h2,
+.modal-content h3,
+.modal-content h4,
+.modal-content h5,
+.modal-content h6 {
+  color: #0f172a;
+}
+
+.bg-white,
+.bg-light,
+.modal-content {
+  color: #1e293b;
+}
+
+/* Presentación tipográfica especial para precios (Bs.), capacidades, fechas y métricas */
+.numeric-font,
+.price-value,
+.capacity-badge,
+.rating-number,
+.calendar-day-num,
+.metric-number {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   NAVBAR SUPERIOR FLOTANTE (CÁPSULA DE CRISTAL DERECHA COMO EN LA FOTO)
+   ========================================================================== */
+.altus-navbar.navbar-overlay-home {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  z-index: 1040;
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.altus-navbar.navbar-overlay-home .ref-floating-pill-navbar,
+.altus-navbar.navbar-overlay-home .brand-mark,
+.altus-navbar.navbar-overlay-home .navbar-toggler {
+  pointer-events: auto;
+}
+
+.altus-navbar.navbar-solid-glass {
+  background: rgba(8, 15, 29, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 1040;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.brand-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, var(--color-gold) 100%);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.28rem;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* Cápsula flotante de navegación derecha */
+.ref-floating-pill-navbar {
+  background: rgba(25, 42, 72, 0.48);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 0.42rem 1.15rem;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+@media (max-width: 991.98px) {
+  .altus-navbar.navbar-overlay-home {
+    position: relative;
+    top: 0;
+    background: rgba(8, 15, 29, 0.92);
+  }
+  .ref-floating-pill-navbar {
+    border-radius: 18px;
+    padding: 1rem;
+  }
+}
+
+.nav-pill-link {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86) !important;
+  padding: 0.42rem 0.85rem !important;
+  border-radius: var(--radius-pill);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  position: relative;
+}
+
+.nav-pill-link:hover,
+.nav-pill-link.active {
+  color: #ffffff !important;
+}
+
+/* Línea blanca luminosa debajo del enlace activo ("INICIO") como en la foto */
+.nav-pill-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 18%;
+  right: 18%;
+  height: 2.5px;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+}
+
+.neo-nav-publish-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.neo-nav-publish-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  border-color: #fde68a;
+}
+
+.neo-nav-user-btn {
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.neo-social-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.neo-social-circle:hover {
+  background: #ffffff;
+  color: #090d16;
+  transform: scale(1.1);
+}
+
+.neo-dropdown-glass {
+  background: rgba(11, 18, 34, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+/* ==========================================================================
+   ESCENARIO HERO PRINCIPAL (95% FIEL A LA REFERENCIA VISUAL)
+   ========================================================================== */
+.ref-hero-master-stage {
+  position: relative;
+  min-height: 100vh;
+  padding: 24px 0 28px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  /* Fotografía generada de La Paz nocturna + Illimani nevado al centro + Teleférico */
+  background-color: #081226;
+  background-image:
+    linear-gradient(180deg, rgba(6, 13, 28, 0.18) 0%, rgba(7, 13, 26, 0.12) 60%, rgba(7, 13, 25, 0.82) 100%),
+    url('/public/assets/hero-illimani-night.jpg');
+  background-size: cover;
+  background-position: center center;
+}
+
+.ref-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 415px) 1fr;
+  gap: 2.5rem;
+  min-height: calc(100vh - 52px);
+  align-items: stretch;
+}
+
+@media (max-width: 991.98px) {
+  .ref-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+
+/* PANEL DE CRISTAL VERTICAL IZQUIERDO */
+.ref-left-glass-card {
+  background: linear-gradient(
+    165deg,
+    rgba(22, 41, 74, 0.36) 0%,
+    rgba(14, 24, 45, 0.28) 45%,
+    rgba(36, 25, 18, 0.38) 100%
+  );
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.65),
+    inset 1px 0 2px rgba(255, 255, 255, 0.3);
+  padding: 2.2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 5;
+  overflow: visible;
+}
+
+.ref-brand-top-serif {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.24rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.ref-editorial-middle {
+  margin: auto 0;
+  padding: 1.5rem 0;
+}
+
+.ref-step-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.ref-step-num {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.ref-step-slash {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ref-step-caption {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Titular "EDIFICIOS PRECIOSOS" que sobresale por el borde derecho del cristal como en la foto */
+.ref-monumental-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.3rem, 5.1vw, 4.95rem);
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 0.2rem -130px 1.25rem 0;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+  position: relative;
+  z-index: 12;
+}
+
+@media (max-width: 991.98px) {
+  .ref-monumental-heading {
+    margin-right: 0;
+  }
+}
+
+.ref-editorial-paragraph {
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 310px;
+  margin-bottom: 1.65rem;
+}
+
+.ref-price-block {
+  margin-bottom: 0.4rem;
+}
+
+.ref-price-caption {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0.15rem;
+}
+
+.ref-price-amount {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2vw, 1.72rem);
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.ref-price-usd {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(253, 230, 138, 0.88);
+  margin-top: 2px;
+}
+
+/* Botón cápsula de cristal "REPRODUCIR VIDEO" con destello inferior */
+.ref-video-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.48rem 1.45rem 0.48rem 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.35),
+    inset 0 -1.5px 3px rgba(255, 255, 255, 0.55);
+}
+
+.ref-video-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.45),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.ref-video-play-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+/* Métricas inferiores +120 / 18 / Valor */
+.ref-bottom-metrics {
+  display: grid;
+  grid-template-columns: 1.15fr 0.75fr 1fr;
+  gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+.ref-metric-serif {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 2.6vw, 2.45rem);
+  line-height: 1;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.ref-metric-label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ==========================================================================
+   COLUMNA DERECHA: BUSCADOR "EXPLORA CHOLETS" + CHOLET 3D SOBRESALIENTE
+   ========================================================================== */
+.ref-right-showcase-area {
+  display: flex;
+   flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-top: 76px;
+  position: relative;
+  z-index: 4;
+}
+
+.ref-cholet-composition-box {
+  width: 100%;
+  max-width: 540px;
+  position: relative;
+}
+
+/* Barra "EXPLORA CHOLETS" situada arriba detrás del techo del Cholet */
+.ref-search-bar-wrapper {
+  position: relative;
+  z-index: 4;
+  margin-bottom: 8px;
+}
+
+.ref-explore-input-pill {
+  background: rgba(44, 68, 104, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 14px;
+  padding: 0.62rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.ref-explore-input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  width: 100%;
+  outline: none;
+}
+
+.ref-explore-input::placeholder {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ref-explore-search-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.ref-compact-filters-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+@media (max-width: 575.98px) {
+  .ref-compact-filters-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ref-mini-select {
+  background: rgba(15, 26, 48, 0.68);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 0.7rem;
+  padding: 4px 7px;
+  outline: none;
+  width: 100%;
+}
+
+.ref-mini-select option {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+/* Pedestal de cristal y figura 3D del Cholet cuyo techo sobresale por encima */
+.ref-cholet-glass-pedestal {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 33, 58, 0.08) 0%,
+    rgba(16, 26, 46, 0.42) 55%,
+    rgba(28, 22, 18, 0.65) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.4rem 0.85rem 0.85rem;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+  z-index: 6;
+  margin-top: 18px;
+}
+
+.ref-cholet-3d-figure {
+  position: relative;
+  margin-top: -78px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9;
+}
+
+.ref-cholet-cutout-img {
+  width: 100%;
+  max-width: 445px;
+  height: auto;
+  max-height: 490px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pins oscuros traslúcidos sobre el Cholet como en la referencia */
+.ref-pin-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 12;
+  padding: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ref-pin-hotspot:hover,
+.ref-pin-hotspot.active {
+  transform: translate(-50%, -55%) scale(1.08);
+  z-index: 18;
+}
+
+.ref-pin-droplet {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.55);
+  margin-bottom: 4px;
+}
+
+.ref-pin-hotspot.active .ref-pin-droplet,
+.ref-pin-hotspot:hover .ref-pin-droplet {
+  background: #fde68a;
+  color: #090d16;
+  box-shadow: 0 0 0 5px rgba(253, 230, 138, 0.38), 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+.ref-pin-label-box {
+  background: rgba(15, 22, 36, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 10px;
+  padding: 4px 11px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  min-width: 112px;
+}
+
+.ref-pin-hotspot.active .ref-pin-label-box,
+.ref-pin-hotspot:hover .ref-pin-label-box {
+  border-color: #fde68a;
+  background: rgba(10, 16, 28, 0.94);
+}
+
+.ref-pin-name {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ref-pin-price {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ref-cholet-bottom-bar {
+  margin-top: 6px;
+  background: rgba(9, 15, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 0.5rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   SECCIONES INFERIORES Y COMPONENTES EN TEMA CRISTAL NOCTURNO
+   ========================================================================== */
+.neo-section-serif-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.neo-glass-feature-card {
+  background: rgba(16, 27, 48, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.neo-market-analytics-banner {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.25), transparent 45%),
+    linear-gradient(135deg, rgba(14, 24, 45, 0.88) 0%, rgba(19, 32, 58, 0.92) 60%, rgba(30, 41, 59, 0.9) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Layout CSS Grid para Galería de Detalle */
+.venue-gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 12px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.venue-gallery-grid .gallery-main {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+
+.venue-gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--color-slate-800);
+}
+
+.venue-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.venue-gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .venue-gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px 140px;
+  }
+  .venue-gallery-grid .gallery-main {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+  }
+}
+
+/* Layout Explorador Split-View (Grilla + Mapa Interactivo) */
+.explorer-layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 991px) {
+  .explorer-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filters-sidebar {
+  background: var(--color-white);
+  color: #1e293b;
+  border-radius: var(--radius-lg);
+  border: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  padding: 1.35rem;
+  position: sticky;
+  top: 86px;
+}
+
+.filters-sidebar h2 {
+  color: #0f172a;
+}
+
+@media (max-width: 991px) {
+  .filters-sidebar {
+    position: static;
+  }
+}
+
+/* Footer moderno */
+.altus-footer {
+  background: rgba(5, 9, 18, 0.96);
+  color: var(--color-slate-400);
+  padding: 4rem 0 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}

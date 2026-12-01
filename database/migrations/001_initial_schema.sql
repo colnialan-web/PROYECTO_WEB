@@ -1,0 +1,3 @@
+-- Migración 001: Creación del esquema relacional normalizado (3FN)
+-- Ejecutado automáticamente al iniciar database/seeds/seed.js o backend/config/db.js
+-- Ver esquema maestro en ../schema.sql

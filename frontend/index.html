@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALTUS EVENTOS — Reserva de Salones de Eventos en La Paz y El Alto, Bolivia</title>
+    <meta
+      name="description"
+      content="Descubre, compara y reserva los mejores salones de eventos, jardines, casonas y cholets imperiales en La Paz y El Alto, Bolivia. Proyecto Académico INF-113 UMSA."
+    />
+
+    <!-- 1. Tipografías Modernas de Google Fonts (Cormorant Garamond, Plus Jakarta Sans, DM Sans, Space Grotesk) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 2. Bootstrap 5.3.8 y Bootstrap Icons 1.13.1 (Incorporados directamente de los materiales universitarios INF-113) -->
+    <link rel="stylesheet" href="/public/vendor/bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/public/vendor/bootstrap-icons-1.13.1/bootstrap-icons.min.css" />
+
+    <!-- 3. Leaflet CSS para Mapas Interactivos OpenStreetMap (La Paz & El Alto) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+
+    <!-- 4. Sistema de Diseño Propio (CSS3 Variables, Flexbox, CSS Grid y Animaciones) -->
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/animations.css" />
+  </head>
+
+  <body>
+    <!-- Navbar Dinámica -->
+    <div id="appHeaderRoot"></div>
+
+    <!-- Contenido Principal SPA / Vistas Modulares -->
+    <main id="appMainRoot" role="main" style="min-height: 75vh;"></main>
+
+    <!-- Modales Globales (Autenticación, Registro, Recuperación y Perfil) -->
+    <div id="appModalsRoot"></div>
+
+    <!-- Footer Completo -->
+    <div id="appFooterRoot"></div>
+
+    <!-- Scripts: Bootstrap 5.3.8 Bundle (Local de INF-113), SweetAlert2 (usado en INF-113), Leaflet y GSAP -->
+    <script src="/public/vendor/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Aplicación Principal ES6 Modular -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

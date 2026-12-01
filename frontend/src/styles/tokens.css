@@ -1,0 +1,78 @@
+/* ==========================================================================
+   ALTUS EVENTOS — DESIGN TOKENS (2026 LUXURY EDITORIAL MARKETPLACE)
+   Aplicación de Custom Properties (:root) vistas en INF-113 (estilos11.css)
+   ========================================================================== */
+
+:root {
+  /* Tipografías modernas de Google Fonts (Editorial Serif Neo-Andina + Sans Geométrica + Tabular Numeric) */
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-numeric: 'Space Grotesk', monospace, sans-serif;
+
+  /* Paleta Nocturna Neo-Andina (Illimani Crepúsculo, Cristal Esmerilado, Oro Imperial y Esmeralda) */
+  --color-night-deep: #070c18;
+  --color-night-indigo: #0d1629;
+  --color-glass-fill: rgba(15, 25, 46, 0.58);
+  --color-glass-border: rgba(255, 255, 255, 0.24);
+  --color-glass-highlight: rgba(255, 255, 255, 0.42);
+  --color-obsidian: #0b1120;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-ivory: #f8fafc;
+  --color-white: #ffffff;
+
+  /* Acentos de marca */
+  --color-gold: #c89d28;
+  --color-gold-light: #fef3c7;
+  --color-gold-dark: #9a7414;
+  --color-kantuta: #e11d48;
+  --color-kantuta-soft: #ffe4e6;
+  --color-emerald: #0d9488;
+  --color-emerald-soft: #ccfbf1;
+  --color-royal: #2563eb;
+  --color-royal-soft: #dbeafe;
+
+  /* Estados del Calendario y Reservas */
+  --cal-available-bg: #ecfdf5;
+  --cal-available-border: #10b981;
+  --cal-available-text: #065f46;
+
+  --cal-reserved-bg: #fff1f2;
+  --cal-reserved-border: #f43f5e;
+  --cal-reserved-text: #9f1239;
+
+  --cal-pending-bg: #fffbeb;
+  --cal-pending-border: #f59e0b;
+  --cal-pending-text: #92400e;
+
+  --cal-blocked-bg: #f1f5f9;
+  --cal-blocked-border: #94a3b8;
+  --cal-blocked-text: #475569;
+
+  --cal-selected-bg: #0f172a;
+  --cal-selected-border: #c89d28;
+  --cal-selected-text: #ffffff;
+
+  /* Sombras y Bordes */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 32px -4px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+  --shadow-gold: 0 10px 28px -6px rgba(200, 157, 40, 0.35);
+
+  --border-subtle: 1px solid rgba(15, 23, 42, 0.08);
+  --transition-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
